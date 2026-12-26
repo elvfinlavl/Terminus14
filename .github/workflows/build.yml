@@ -1,37 +1,41 @@
-name: Build Terminus IPA
+name: Build Terminus14
 
 on:
   push:
-    branches: [ main ]
+    branches: [ main, master ]
   workflow_dispatch:
 
 jobs:
   build:
-    runs-on: macos-15
+    runs-on: macos-latest
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Build app
-        run: |
-          xcodebuild -project Terminus.xcodeproj \
-            -target Terminus \
-            -configuration Release \
-            -sdk iphoneos \
-            SYMROOT=build \
-            CODE_SIGN_IDENTITY="" \
-            CODE_SIGNING_REQUIRED=NO \
-            CODE_SIGNING_ALLOWED=NO \
-            build
+      - name: Setup Theos
+        uses: waruhachi/theos-action@v2.6.6
+        with:
+          theos-src: 'theos/theos'
+          theos-branch: 'master'
+          sdks-src: 'theos/sdks'
+          sdks-branch: 'master'
+          orion: 'true'
 
-      - name: Package IPA
+      - name: Build Terminus
         run: |
-          mkdir -p Payload
-          cp -r build/Release-iphoneos/Terminus.app Payload/
-          zip -r Terminus.ipa Payload
+          export THEOS=$HOME/theos
+          make clean package FINALPACKAGE=1
 
-      - name: Upload IPA
+      - name: Find built package
+        id: find_pkg
+        run: |
+          PKG=$(find ./packages -type f \( -name "*.deb" -o -name "*.ipa" \) | head -n 1)
+          echo "package_path=$PKG" >> $GITHUB_ENV
+          echo "Found: $PKG"
+
+      - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
-          name: Terminus-IPA
-          path: Terminus.ipa
+          name: Terminus14-package
+          path: ${{ env.package_path }}
