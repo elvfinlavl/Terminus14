@@ -526,6 +526,73 @@ static const KRWTargetProfile kProfiles[] = {
             "2b75edc7f48c90260ede274c2934d835d4e3f9b918fd11e82a9aca9c5af44d63",
         .zeroMapCount = 1,
     },
+    {
+        // A15 (iPhone 14, iPhone14,7) on 24A437 (H14 ANE).
+        // Kernel addresses derived from exact raw 24A437 kernelcache.
+        .identifier = "iphone14,7-24A437",
+        .machine = "iPhone14,7",
+        .build = "24A437",
+        .capabilities = KRWCapabilityBootKCRead |
+            KRWCapabilityBootKCWrite |
+            KRWCapabilityUnalignedBufferIO |
+            KRWCapabilityExactRelayRestore |
+            KRWCapabilityTransientZeroWrite |
+            KRWCapabilityArbitraryMappedRead |
+            KRWCapabilityArbitraryMappedWrite |
+            KRWCapabilityCrossQwordIO |
+            KRWCapabilityCrossPageIO |
+            KRWCapabilityNeighborPreserving |
+            KRWCapabilityPersistentLifecycle,
+        .staticKernelBase = 0xfffffff00700c000ULL,
+        .imageSize = 0x3f20000ULL,
+        .traceRingBase = 0xfffffff00aeebe00ULL,
+        .traceRingCounter = 0xfffffff00af03e00ULL,
+        // Final 0x3000 page-aligned bytes of kernel __BOOTDATA
+        // (0xfffffff00ad9c000 .. 0xfffffff00ade0000).
+        .scratchBase = 0xfffffff00acc5000ULL,
+        .scratchSize = 0x3000ULL,
+        .textExecBase = 0xfffffff00a190000ULL,
+        .textExecProbeSize = 0x100000ULL,
+        .hostVMInfo64ControlBase = 0xfffffff00accc0f0ULL,
+        .hostVMInfo64DataBase = 0xfffffff00ad5a650ULL,
+        .hostVMInfo64Size = 0x1a0,
+        // host_statistics64 cache table at 0xfffffff00accc0c8, stride 0x28.
+        // Flavor 3/count 4 selects index 7; flavor 5/count 12 selects index 2.
+        .bulkReadControlBase = 0xfffffff00accc1e0ULL,
+        .bulkReadDataBase = 0xfffffff00ad5a8ecULL,
+        .bulkReadFlavor = 3,
+        .bulkReadCount = 4,
+        .bulkReadAckControlBase = 0xfffffff00accc118ULL,
+        .bulkReadAckDataBase = 0xfffffff00ad5a7f0ULL,
+        .bulkReadAckFlavor = 5,
+        .bulkReadAckCount = 12,
+        .readPostObjectLinkOffset = 0,
+        .readSinkLowPlane = 235,
+        .readSinkHighPlane = 236,
+        // H14 ANE (A15) uses HWX subtype 5; krw.m retargets the subtype-7
+        // carriers in memory after SHA-256 verification.
+        .hwxCPUSubtype = 5,
+        .readTemplate = "read_template",
+        .readTemplateSize = 65536,
+        .readTemplateSHA256 =
+            "40105d616b233d7cc629b5ab58f213d419ae00c2840d3d5771ce337b08cb1e24",
+        .writeTemplate = "write_max_template",
+        .writeTemplateSize = 81920,
+        .writeTemplateSHA256 =
+            "e42142a4703dc6f575eda8ce3b3044a77a4b35b51b22a731455c3585d188e280",
+        .writeLowPlane = 91,
+        .writeHighPlane = 92,
+        .exactBindVectorOffset = 0x160,
+        .exactWriteTemplate = "write_exact6_template",
+        .exactWriteTemplateSize = 81920,
+        .exactWriteTemplateSHA256 =
+            "8c176a4379c7c7ad30558ba5452c3f1f573f7b3bb430ddff48ae14a08cc8b636",
+        .zeroTemplate = "zero_template",
+        .zeroTemplateSize = 65536,
+        .zeroTemplateSHA256 =
+            "2b75edc7f48c90260ede274c2934d835d4e3f9b918fd11e82a9aca9c5af44d63",
+        .zeroMapCount = 1,
+    },
 };
 
 const KRWTargetProfile *KRWTargetProfileFind(NSString *machine,
