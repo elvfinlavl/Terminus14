@@ -480,10 +480,6 @@ static const KRWTargetProfile kProfiles[] = {
         .imageSize = 0x3f20000ULL,
         .traceRingBase = 0xfffffff00aeebe00ULL,
         .traceRingCounter = 0xfffffff00af03e00ULL,
-        // FIX: scratchBase must be inside __BOOTDATA (0xfffffff00ad9c000 .. 0xfffffff00ade0000)
-        // as stated in the original comment. 0xfffffff00acc5000 was outside that range
-        // and matched the iphone12,8-24A446 profile, which caused "Unexpected fault in
-        // kernel physical aperture".
         .scratchBase = 0xfffffff00addd000ULL,
         .scratchSize = 0x3000ULL,
         .textExecBase = 0xfffffff00a190000ULL,
@@ -491,8 +487,6 @@ static const KRWTargetProfile kProfiles[] = {
         .hostVMInfo64ControlBase = 0xfffffff00accc0f0ULL,
         .hostVMInfo64DataBase = 0xfffffff00ad5a650ULL,
         .hostVMInfo64Size = 0x1a0,
-        // host_statistics64 cache table at 0xfffffff00accc0c8, stride 0x28.
-        // Flavor 3/count 4 selects index 7; flavor 5/count 12 selects index 2.
         .bulkReadControlBase = 0xfffffff00accc1e0ULL,
         .bulkReadDataBase = 0xfffffff00ad5a8ecULL,
         .bulkReadFlavor = 3,
@@ -501,14 +495,9 @@ static const KRWTargetProfile kProfiles[] = {
         .bulkReadAckDataBase = 0xfffffff00ad5a7f0ULL,
         .bulkReadAckFlavor = 5,
         .bulkReadAckCount = 12,
-        // FIX: H14 (A15) follows the H16/H18 caller chain (same as iphone19,2 /
-        // iphone19,4), not the legacy H12 chain. The post-object link offset is
-        // therefore 0x2710, not 0.
         .readPostObjectLinkOffset = 0x2710,
         .readSinkLowPlane = 237,
         .readSinkHighPlane = 238,
-        // H14 ANE (A15) uses HWX subtype 5; krw.m retargets the subtype-7
-        // carriers in memory after SHA-256 verification.
         .hwxCPUSubtype = 5,
         .readTemplate = "read_template",
         .readTemplateSize = 65536,
@@ -518,23 +507,18 @@ static const KRWTargetProfile kProfiles[] = {
         .writeTemplateSize = 81920,
         .writeTemplateSHA256 =
             "e42142a4703dc6f575eda8ce3b3044a77a4b35b51b22a731455c3585d188e280",
-        // FIX: H16/H18-family write planes are 93/94 (see iphone19,2 / iphone19,4),
-        // not the legacy H12 values 91/92.
         .writeLowPlane = 93,
         .writeHighPlane = 94,
-        // FIX: H14 uses the exact bind vector (same as H16/H18), offset 0x160.
         .exactBindVectorOffset = 0x160,
         .exactWriteTemplate = "write_exact6_template",
         .exactWriteTemplateSize = 81920,
         .exactWriteTemplateSHA256 =
             "8c176a4379c7c7ad30558ba5452c3f1f573f7b3bb430ddff48ae14a08cc8b636",
-        // FIX: H16/H18-family zero template is zero_h18_template (81920 bytes),
-        // not the legacy zero_template (65536 bytes).
-        .zeroTemplate = "zero_h18_template",
-        .zeroTemplateSize = 81920,
+        .zeroTemplate = "zero_template",
+        .zeroTemplateSize = 65536,
         .zeroTemplateSHA256 =
-            "c12e9328a4a7a0c16a402ad9a9706ba77c3a480853ebaab8f4db116c8747b83d",
-        .zeroMapCount = 2,
+            "2b75edc7f48c90260ede274c2934d835d4e3f9b918fd11e82a9aca9c5af44d63",
+        .zeroMapCount = 1,
     },
 };
 
