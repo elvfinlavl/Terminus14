@@ -13,6 +13,22 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: List Xcode versions
+        run: ls -1 /Applications | grep -i xcode || true
+
+      - name: Select Xcode 27
+        run: |
+          for v in 27.3 27.2 27.1 27.0; do
+            if [ -d "/Applications/Xcode_${v}.app" ]; then
+              sudo xcode-select -s "/Applications/Xcode_${v}.app"
+              echo "Selected Xcode ${v}"
+              exit 0
+            fi
+          done
+          echo "No Xcode 27 found. Available:"
+          ls -1 /Applications | grep -i xcode
+          exit 1
+
       - name: Build Terminus
         run: |
           set -o pipefail
@@ -24,7 +40,6 @@ jobs:
             CODE_SIGN_IDENTITY="" \
             CODE_SIGNING_REQUIRED=NO \
             CODE_SIGNING_ALLOWED=NO \
-            IPHONEOS_DEPLOYMENT_TARGET=26.5 \
             archive 2>&1 | tee $RUNNER_TEMP/xcodebuild.log
 
       - name: Show compile errors (if any)
