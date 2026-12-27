@@ -15,6 +15,7 @@ jobs:
 
       - name: Build Terminus
         run: |
+          set -o pipefail
           xcodebuild -project Terminus.xcodeproj \
             -scheme Terminus \
             -configuration Release \
@@ -23,21 +24,27 @@ jobs:
             CODE_SIGN_IDENTITY="" \
             CODE_SIGNING_REQUIRED=NO \
             CODE_SIGNING_ALLOWED=NO \
-            archive
+            IPHONEOS_DEPLOYMENT_TARGET=26.5 \
+            archive 2>&1 | tee $RUNNER_TEMP/xcodebuild.log
+
+      - name: Show compile errors (if any)
+        if: failure()
+        run: |
+          grep -n "error:" $RUNNER_TEMP/xcodebuild.log | head -50
+          echo "-----"
+          tail -100 $RUNNER_TEMP/xcodebuild.log
+
+      - name: Package IPA
+        if: success()
+        run: |
           mkdir -p $RUNNER_TEMP/Payload
           cp -R $RUNNER_TEMP/Terminus.xcarchive/Products/Applications/Terminus.app $RUNNER_TEMP/Payload/
           cd $RUNNER_TEMP
           zip -r Terminus.zip Payload/
 
-      - name: Find built package
-        id: find_pkg
-        run: |
-          PKG=$(find $RUNNER_TEMP -name "Terminus.zip" | head -n 1)
-          echo "package_path=$PKG" >> $GITHUB_ENV
-          echo "Found: $PKG"
-
       - name: Upload artifact
+        if: success()
         uses: actions/upload-artifact@v4
         with:
           name: Terminus14-package
-          path: ${{ env.package_path }}
+          path: $RUNNER_TEMP/Terminus.zip
