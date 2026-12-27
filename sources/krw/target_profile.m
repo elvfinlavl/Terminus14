@@ -461,7 +461,6 @@ static const KRWTargetProfile kProfiles[] = {
     },
     {
         // A15 (iPhone 14, iPhone14,7) on 24A437 (H14 ANE).
-        // Kernel addresses derived from exact raw 24A437 kernelcache.
         .identifier = "iphone14,7-24A437",
         .machine = "iPhone14,7",
         .build = "24A437",
@@ -480,7 +479,7 @@ static const KRWTargetProfile kProfiles[] = {
         .imageSize = 0x3f20000ULL,
         .traceRingBase = 0xfffffff00aeebe00ULL,
         .traceRingCounter = 0xfffffff00af03e00ULL,
-        .scratchBase = 0xfffffff00addd000ULL,
+        .scratchBase = 0xfffffff00acc5000ULL,
         .scratchSize = 0x3000ULL,
         .textExecBase = 0xfffffff00a190000ULL,
         .textExecProbeSize = 0x100000ULL,
@@ -495,9 +494,9 @@ static const KRWTargetProfile kProfiles[] = {
         .bulkReadAckDataBase = 0xfffffff00ad5a7f0ULL,
         .bulkReadAckFlavor = 5,
         .bulkReadAckCount = 12,
-        .readPostObjectLinkOffset = 0x2710,
-        .readSinkLowPlane = 237,
-        .readSinkHighPlane = 238,
+        .readPostObjectLinkOffset = 0,
+        .readSinkLowPlane = 235,
+        .readSinkHighPlane = 236,
         .hwxCPUSubtype = 5,
         .readTemplate = "read_template",
         .readTemplateSize = 65536,
@@ -507,8 +506,8 @@ static const KRWTargetProfile kProfiles[] = {
         .writeTemplateSize = 81920,
         .writeTemplateSHA256 =
             "e42142a4703dc6f575eda8ce3b3044a77a4b35b51b22a731455c3585d188e280",
-        .writeLowPlane = 93,
-        .writeHighPlane = 94,
+        .writeLowPlane = 91,
+        .writeHighPlane = 92,
         .exactBindVectorOffset = 0x160,
         .exactWriteTemplate = "write_exact6_template",
         .exactWriteTemplateSize = 81920,
