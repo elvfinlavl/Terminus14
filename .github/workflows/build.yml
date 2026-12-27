@@ -20,30 +20,32 @@ jobs:
             -scheme Terminus \
             -configuration Release \
             -destination generic/platform=iOS \
-            -archivePath $RUNNER_TEMP/Terminus.xcarchive \
+            -archivePath ${{ runner.temp }}/Terminus.xcarchive \
             CODE_SIGN_IDENTITY="" \
             CODE_SIGNING_REQUIRED=NO \
             CODE_SIGNING_ALLOWED=NO \
-            archive 2>&1 | tee $RUNNER_TEMP/xcodebuild.log
+            archive 2>&1 | tee ${{ runner.temp }}/xcodebuild.log
 
       - name: Show compile errors (if any)
         if: failure()
         run: |
-          grep -n "error:" $RUNNER_TEMP/xcodebuild.log | head -50
+          grep -n "error:" ${{ runner.temp }}/xcodebuild.log | head -50
           echo "-----"
-          tail -100 $RUNNER_TEMP/xcodebuild.log
+          tail -100 ${{ runner.temp }}/xcodebuild.log
 
       - name: Package IPA
         if: success()
         run: |
-          mkdir -p $RUNNER_TEMP/Payload
-          cp -R $RUNNER_TEMP/Terminus.xcarchive/Products/Applications/Terminus.app $RUNNER_TEMP/Payload/
-          cd $RUNNER_TEMP
+          mkdir -p ${{ runner.temp }}/Payload
+          cp -R ${{ runner.temp }}/Terminus.xcarchive/Products/Applications/Terminus.app ${{ runner.temp }}/Payload/
+          cd ${{ runner.temp }}
           zip -r Terminus.zip Payload/
+          ls -lh Terminus.zip
 
       - name: Upload artifact
         if: success()
         uses: actions/upload-artifact@v4
         with:
           name: Terminus14-package
-          path: $RUNNER_TEMP/Terminus.zip
+          path: ${{ runner.temp }}/Terminus.zip
+          if-no-files-found: error
