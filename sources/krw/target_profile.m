@@ -461,8 +461,6 @@ static const KRWTargetProfile kProfiles[] = {
     },
     {
         // A15 (iPhone 14, iPhone14,7) on 24A437 (H14 ANE).
-        // Cyanide 2.0.10: bundled validated carriers (read_template + zero_h18 pair)
-        // with transient target zero enabled.
         .identifier = "iphone14,7-24A437",
         .machine = "iPhone14,7",
         .build = "24A437",
