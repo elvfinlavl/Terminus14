@@ -460,21 +460,28 @@ static const KRWTargetProfile kProfiles[] = {
         .zeroMapCount = 1,
     },
     {
-        // A15 (iPhone 14, iPhone14,7) on 24A437 (H14 ANE).
+          /* iPhone 14 (iPhone14,7 / 24A437) — validated on device by @darkzin-dev. */
+    {
+        // A15 (iPhone14,7) on 27.0. Kernel addresses, scratch and ANE geometry
+        // are derived from the exact 24A437 kernelcache and ANE kext. A15's
+        // H11 interface reports subtype 5 with the H18 carrier geometry:
+        // reads at planes 237/238, UMAX writes at 93/94 and the two-pair H18
+        // zero carrier (redirect 103/104, sinks 105/106) with the post-object
+        // pair at 0x2710. read/write/exact are subtype-7 templates and zero is
+        // the subtype-11 H18 template; all are retargeted to subtype 5 at load.
+        // Scratch is the final 0x3000 bytes of the graphics trace ring
+        // (traceRingCounter - 0x3000), matching the validated A15 profiles.
+        // Runtime-validated on iPhone 14 (iPhone14,7) 27.0 24A437:
+        // KRW PROOF PASS and KRW_API PROBE PASS.
         .identifier = "iphone14,7-24A437",
         .machine = "iPhone14,7",
         .build = "24A437",
-        .capabilities = KRWCapabilityBootKCRead |
-            KRWCapabilityBootKCWrite |
-            KRWCapabilityUnalignedBufferIO |
-            KRWCapabilityExactRelayRestore |
+        .capabilities = KRWCapabilityBootKCRead | KRWCapabilityBootKCWrite |
+            KRWCapabilityUnalignedBufferIO | KRWCapabilityExactRelayRestore |
             KRWCapabilityTransientZeroWrite |
-            KRWCapabilityArbitraryMappedRead |
-            KRWCapabilityArbitraryMappedWrite |
-            KRWCapabilityCrossQwordIO |
-            KRWCapabilityCrossPageIO |
-            KRWCapabilityNeighborPreserving |
-            KRWCapabilityPersistentLifecycle,
+            KRWCapabilityArbitraryMappedRead | KRWCapabilityArbitraryMappedWrite |
+            KRWCapabilityCrossQwordIO | KRWCapabilityCrossPageIO |
+            KRWCapabilityNeighborPreserving | KRWCapabilityPersistentLifecycle,
         .staticKernelBase = 0xfffffff00700c000ULL,
         .imageSize = 0x3f20000ULL,
         .traceRingBase = 0xfffffff00aeebe00ULL,
@@ -513,13 +520,12 @@ static const KRWTargetProfile kProfiles[] = {
         .exactWriteTemplateSize = 81920,
         .exactWriteTemplateSHA256 =
             "8c176a4379c7c7ad30558ba5452c3f1f573f7b3bb430ddff48ae14a08cc8b636",
-        .zeroTemplate = "zero_template",
-        .zeroTemplateSize = 65536,
+        .zeroTemplate = "zero_h18_template",
+        .zeroTemplateSize = 81920,
         .zeroTemplateSHA256 =
-            "2b75edc7f48c90260ede274c2934d835d4e3f9b918fd11e82a9aca9c5af44d63",
-        .zeroMapCount = 1,
+            "c12e9328a4a7a0c16a402ad9a9706ba77c3a480853ebaab8f4db116c8747b83d",
+        .zeroMapCount = 2,
     },
-};
 
 const KRWTargetProfile *KRWTargetProfileFind(NSString *machine,
                                              NSString *build) {
