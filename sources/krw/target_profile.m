@@ -1,8 +1,3 @@
-// Part of Terminus, https://github.com/Revealer-team/Terminus
-// Copyright (C) 2026 Terminus contributors. License: GPL-3.0.
-// Modified for Cyanide since 2026-12-26. See PROVENANCE.txt and
-// LICENSE-Terminus-GPL-3.0.txt in Cyanide/terminus.
-
 #import "target_profile.h"
 
 #import "krw.h"
@@ -466,17 +461,20 @@ static const KRWTargetProfile kProfiles[] = {
     },
     {
         // A15 (iPhone 14, iPhone14,7) on 24A437 (H14 ANE).
-        // Runtime-validated on iPhone 14 (iPhone14,7) 27.0 24A437:
-        // KRW PROOF PASS and KRW_API PROBE PASS.
         .identifier = "iphone14,7-24A437",
         .machine = "iPhone14,7",
         .build = "24A437",
-        .capabilities = KRWCapabilityBootKCRead | KRWCapabilityBootKCWrite |
-            KRWCapabilityUnalignedBufferIO | KRWCapabilityExactRelayRestore |
+        .capabilities = KRWCapabilityBootKCRead |
+            KRWCapabilityBootKCWrite |
+            KRWCapabilityUnalignedBufferIO |
+            KRWCapabilityExactRelayRestore |
             KRWCapabilityTransientZeroWrite |
-            KRWCapabilityArbitraryMappedRead | KRWCapabilityArbitraryMappedWrite |
-            KRWCapabilityCrossQwordIO | KRWCapabilityCrossPageIO |
-            KRWCapabilityNeighborPreserving | KRWCapabilityPersistentLifecycle,
+            KRWCapabilityArbitraryMappedRead |
+            KRWCapabilityArbitraryMappedWrite |
+            KRWCapabilityCrossQwordIO |
+            KRWCapabilityCrossPageIO |
+            KRWCapabilityNeighborPreserving |
+            KRWCapabilityPersistentLifecycle,
         .staticKernelBase = 0xfffffff00700c000ULL,
         .imageSize = 0x3f20000ULL,
         .traceRingBase = 0xfffffff00aeebe00ULL,
@@ -515,11 +513,11 @@ static const KRWTargetProfile kProfiles[] = {
         .exactWriteTemplateSize = 81920,
         .exactWriteTemplateSHA256 =
             "8c176a4379c7c7ad30558ba5452c3f1f573f7b3bb430ddff48ae14a08cc8b636",
-        .zeroTemplate = "zero_h18_template",
-        .zeroTemplateSize = 81920,
+        .zeroTemplate = "zero_template",
+        .zeroTemplateSize = 65536,
         .zeroTemplateSHA256 =
-            "c12e9328a4a7a0c16a402ad9a9706ba77c3a480853ebaab8f4db116c8747b83d",
-        .zeroMapCount = 2,
+            "2b75edc7f48c90260ede274c2934d835d4e3f9b918fd11e82a9aca9c5af44d63",
+        .zeroMapCount = 1,
     },
 };
 
