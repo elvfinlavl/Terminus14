@@ -525,3 +525,31 @@ static const KRWTargetProfile kProfiles[] = {
         .zeroMapCount = 2,
     },
 };
+
+const KRWTargetProfile *KRWTargetProfileFind(NSString *machine, NSString *build) {
+    if (machine.length == 0 || build.length == 0) {
+        return NULL;
+    }
+    const char *machineUTF8 = machine.UTF8String;
+    const char *buildUTF8 = build.UTF8String;
+    if (machineUTF8 == NULL || buildUTF8 == NULL) {
+        return NULL;
+    }
+
+    size_t count = sizeof(kProfiles) / sizeof(kProfiles[0]);
+    for (size_t i = 0; i < count; i++) {
+        if (strcmp(kProfiles[i].machine, machineUTF8) == 0 &&
+            strcmp(kProfiles[i].build, buildUTF8) == 0) {
+            return &kProfiles[i];
+        }
+    }
+    return NULL;
+}
+
+NSString *KRWTargetProfileName(const KRWTargetProfile *profile) {
+    if (profile == NULL || profile->identifier == NULL) {
+        return @"unknown";
+    }
+    return [NSString stringWithUTF8String:profile->identifier];
+}
+
