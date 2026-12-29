@@ -459,7 +459,6 @@ static const KRWTargetProfile kProfiles[] = {
             "2b75edc7f48c90260ede274c2934d835d4e3f9b918fd11e82a9aca9c5af44d63",
         .zeroMapCount = 1,
     },
-       /* iPhone 14 (iPhone14,7 / 24A437) — validated on device by @darkzin-dev. */
     {
         // A15 (iPhone14,7) on 27.0. Kernel addresses, scratch and ANE geometry
         // are derived from the exact 24A437 kernelcache and ANE kext. A15's
