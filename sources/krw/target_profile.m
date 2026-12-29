@@ -461,6 +461,8 @@ static const KRWTargetProfile kProfiles[] = {
     },
     {
         // A15 (iPhone 14, iPhone14,7) on 24A437 (H14 ANE).
+        // Cyanide 2.0.10: bundled validated carriers (read_template + zero_h18 pair)
+        // with transient target zero enabled.
         .identifier = "iphone14,7-24A437",
         .machine = "iPhone14,7",
         .build = "24A437",
@@ -513,11 +515,11 @@ static const KRWTargetProfile kProfiles[] = {
         .exactWriteTemplateSize = 81920,
         .exactWriteTemplateSHA256 =
             "8c176a4379c7c7ad30558ba5452c3f1f573f7b3bb430ddff48ae14a08cc8b636",
-        .zeroTemplate = "zero_template",
-        .zeroTemplateSize = 65536,
+        .zeroTemplate = "zero_h18_template",
+        .zeroTemplateSize = 81920,
         .zeroTemplateSHA256 =
-            "2b75edc7f48c90260ede274c2934d835d4e3f9b918fd11e82a9aca9c5af44d63",
-        .zeroMapCount = 1,
+            "c12e9328a4a7a0c16a402ad9a9706ba77c3a480853ebaab8f4db116c8747b83d",
+        .zeroMapCount = 2,
     },
 };
 
